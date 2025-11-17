@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfriTube Connect - African YouTubers Network</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e74c3c;
+            --secondary: #f39c12;
+            --accent: #2ecc71;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --african-yellow: #f1c40f;
+            --african-red: #e74c3c;
+            --african-green: #27ae60;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--african-green));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--african-yellow);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--african-yellow);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        .btn-primary {
+            background: var(--african-yellow);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: #d4ac0d;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-large {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #777;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--african-green);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* YouTubers Section */
+        .youtubers {
+            padding: 80px 0;
+            background-color: #f5f5f5;
+        }
+
+        .youtuber-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--african-green);
+            color: white;
+            border-color: var(--african-green);
+        }
+
+        .youtubers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .youtuber-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .youtuber-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .youtuber-avatar {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .youtuber-info {
+            padding: 20px;
+        }
+
+        .youtuber-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .youtuber-country {
+            color: var(--african-green);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .youtuber-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            color: #777;
+        }
+
+        .youtuber-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .youtuber-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        /* Add Channel Section */
+        .add-channel {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--dark), var(--african-green));
+            color: white;
+        }
+
+        .add-channel .section-title h2 {
+            color: white;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--african-yellow);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--african-yellow);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--african-yellow);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-play-circle"></i>
+                    <h1>AfriTube Connect</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#youtubers">YouTubers</a></li>
+                        <li><a href="#add-channel">Add Channel</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Login</button>
+                    <button class="btn btn-primary">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Connect African YouTubers</h2>
+            <p>Join the largest network of African content creators. Share your channel, collaborate with others, and grow your audience across the continent.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large">Join Now</button>
+                <button class="btn btn-outline btn-large">Discover Creators</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Join AfriTube Connect?</h2>
+                <p>Our platform helps African YouTubers grow their channels and connect with like-minded creators</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Network & Collaborate</h3>
+                    <p>Connect with other African creators for collaborations, cross-promotions, and knowledge sharing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Grow Your Audience</h3>
+                    <p>Get discovered by viewers interested in African content and expand your subscriber base.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe-africa"></i>
+                    </div>
+                    <h3>Pan-African Reach</h3>
+                    <p>Showcase your content to audiences across all 54 African countries and beyond.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTubers Section -->
+    <section class="youtubers" id="youtubers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured African YouTubers</h2>
+                <p>Discover amazing content creators from across the continent</p>
+            </div>
+            <div class="youtuber-filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Nigeria</button>
+                <button class="filter-btn">South Africa</button>
+                <button class="filter-btn">Kenya</button>
+                <button class="filter-btn">Ghana</button>
+                <button class="filter-btn">Egypt</button>
+                <button class="filter-btn">Ethiopia</button>
+            </div>
+            <div class="youtubers-grid">
+                <!-- YouTuber cards will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Channel Section -->
+    <section class="add-channel" id="add-channel">
+        <div class="container">
+            <div class="section-title">
+                <h2>Add Your YouTube Channel</h2>
+                <p>Join our growing community of African content creators</p>
+            </div>
+            <div class="form-container">
+                <form id="channel-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="channel-name">Channel Name</label>
+                            <input type="text" id="channel-name" class="form-control" placeholder="Enter your channel name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="channel-url">Channel URL</label>
+                            <input type="url" id="channel-url" class="form-control" placeholder="https://youtube.com/yourchannel" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <select id="country" class="form-control" required>
+                                <option value="">Select your country</option>
+                                <option value="Nigeria">Nigeria</option>
+                                <option value="South Africa">South Africa</option>
+                                <option value="Kenya">Kenya</option>
+                                <option value="Ghana">Ghana</option>
+                                <option value="Egypt">Egypt</option>
+                                <option value="Ethiopia">Ethiopia</option>
+                                <option value="Other">Other African Country</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Content Category</label>
+                            <select id="category" class="form-control" required>
+                                <option value="">Select category</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Education">Education</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Lifestyle">Lifestyle</option>
+                                <option value="Music">Music</option>
+                                <option value="Gaming">Gaming</option>
+                                <option value="Vlogging">Vlogging</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Channel Description</label>
+                        <textarea id="description" class="form-control" rows="4" placeholder="Tell us about your channel and the content you create" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="tags">Tags (comma separated)</label>
+                        <input type="text" id="tags" class="form-control" placeholder="e.g. comedy, african, cooking, travel">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">Submit Channel</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AfriTube Connect</h3>
+                    <p>The premier platform connecting African YouTube creators with audiences and collaborators across the continent and beyond.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#youtubers">YouTubers</a></li>
+                        <li><a href="#add-channel">Add Channel</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Countries</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Nigeria</a></li>
+                        <li><a href="#">South Africa</a></li>
+                        <li><a href="#">Kenya</a></li>
+                        <li><a href="#">Ghana</a></li>
+                        <li><a href="#">Egypt</a></li>
+                        <li><a href="#">Ethiopia</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@afritubeconnect.com</li>
+                        <li><i class="fas fa-phone"></i> +234 123 456 7890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 AfriTube Connect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for YouTubers
+        const youtubers = [
+            {
+                name: "Wode Maya",
+                country: "Ghana",
+                category: "Travel",
+                subscribers: "1.2M",
+                videos: 245,
+                avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                tags: ["travel", "africa", "culture"]
+            },
+            {
+                name: "Mark Angel Comedy",
+                country: "Nigeria",
+                category: "Comedy",
+                subscribers: "5.8M",
+                videos: 412,
+                avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                tags: ["comedy", "skits", "nigerian"]
+            },
+            {
+                name: "Sauti Sol",
+                country: "Kenya",
+                category: "Music",
+                subscribers: "850K",
+                videos: 120,
+                avatar: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                tags: ["music", "band", "afropop"]
+            },
+            {
+                name: "Mikolo Vlogs",
+                country: "South Africa",
+                category: "Lifestyle",
+                subscribers: "320K",
+                videos: 156,
+                avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                tags: ["lifestyle", "vlogs", "south africa"]
+            },
+            {
+                name: "Tech With Tim",
+                country: "Egypt",
+                category: "Technology",
+                subscribers: "1.5M",
+                videos: 389,
+                avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                tags: ["technology", "programming", "tutorials"]
+            },
+            {
+                name: "Addis Chef",
+                country: "Ethiopia",
+                category: "Cooking",
+                subscribers: "450K",
+                videos: 98,
+                avatar: "https://images.unsplash.com/photo-1566492031773-4f4e44671d66?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                tags: ["cooking", "ethiopian", "recipes"]
+            }
+        ];
+
+        // Function to display YouTubers
+        function displayYouTubers(filter = "All") {
+            const youtubersGrid = document.querySelector('.youtubers-grid');
+            youtubersGrid.innerHTML = '';
+            
+            const filteredYouTubers = filter === "All" 
+                ? youtubers 
+                : youtubers.filter(youtuber => youtuber.country === filter);
+            
+            filteredYouTubers.forEach(youtuber => {
+                const youtuberCard = document.createElement('div');
+                youtuberCard.className = 'youtuber-card';
+                
+                youtuberCard.innerHTML = `
+                    <div class="youtuber-avatar" style="background-image: url('${youtuber.avatar}')"></div>
+                    <div class="youtuber-info">
+                        <h3>${youtuber.name}</h3>
+                        <div class="youtuber-country">
+                            <i class="fas fa-map-marker-alt"></i> ${youtuber.country}
+                        </div>
+                        <div class="youtuber-stats">
+                            <span><i class="fas fa-users"></i> ${youtuber.subscribers} subscribers</span>
+                            <span><i class="fas fa-play-circle"></i> ${youtuber.videos} videos</span>
+                        </div>
+                        <p>${youtuber.category} content creator sharing amazing African stories and experiences.</p>
+                        <div class="youtuber-tags">
+                            ${youtuber.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="youtuber-actions">
+                            <button class="btn btn-primary">View Channel</button>
+                            <button class="btn btn-outline">Connect</button>
+                        </div>
+                    </div>
+                `;
+                
+                youtubersGrid.appendChild(youtuberCard);
+            });
+        }
+
+        // Initialize the page with all YouTubers
+        document.addEventListener('DOMContentLoaded', function() {
+            displayYouTubers();
+            
+            // Add event listeners to filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    // Filter YouTubers
+                    displayYouTubers(this.textContent);
+                });
+            });
+            
+            // Handle form submission
+            const channelForm = document.getElementById('channel-form');
+            channelForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for submitting your channel! It will be reviewed and added to our platform soon.');
+                channelForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
